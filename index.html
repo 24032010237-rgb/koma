@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOMA — Tatakan Gelas Modular dari Ampas Kopi</title>
+<meta name="description" content="KOMA: tatakan gelas modular 4 keping dari ampas kopi. Estetik, fungsional, ramah lingkungan. Rp15.000 — gratis ukir nama + stiker.">
+<meta name="theme-color" content="#803C20">
+<link rel="icon" type="image/png" href="gambar/favicon.png">
+<link rel="shortcut icon" href="gambar/favicon.ico">
+<link rel="apple-touch-icon" href="gambar/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coffee:#803C20; --coffee-d:#5a2813; --espresso:#241610; --olive:#708155; --olive-d:#556341; --olive-l:#dfe6d2;
+  --cream:#f6efe2; --cream-2:#efe4d0; --ink:#2b1810; --muted:#6f5b4d;
+  --r:26px; --shadow:0 18px 50px -18px rgba(60,28,12,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden;line-height:1.65}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Fredoka',sans-serif;line-height:1.15;font-weight:600}
+.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{position:relative}
+
+/* ---------- floating coffee beans ---------- */
+#beans{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bean{position:absolute;left:0;top:0;will-change:transform}
+.bean svg{display:block;animation:sway var(--d,7s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes sway{from{transform:translateX(-14px) rotate(-12deg)}to{transform:translateX(14px) rotate(12deg)}}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.nav.solid{background:rgba(246,239,226,.9);backdrop-filter:blur(14px);box-shadow:0 6px 30px -12px rgba(60,28,12,.35)}
+.nav .brand img{height:36px;transition:.3s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.nav.solid .brand img{filter:none}
+.menu{display:flex;gap:6px;align-items:center;list-style:none}
+.menu a{padding:9px 18px;border-radius:99px;font-weight:700;font-size:.95rem;color:#fff;transition:.25s}
+.nav.solid .menu a{color:var(--ink)}
+.menu a:hover,.menu a.active{background:var(--olive);color:#fff}
+.menu .cta{background:var(--coffee);color:#fff;margin-left:8px}
+.menu .cta:hover{background:var(--coffee-d)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;height:3px;width:26px;background:#fff;margin:5px auto;border-radius:3px;transition:.3s}
+.nav.solid .burger span{background:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{height:100vh;min-height:620px;overflow:hidden;background:var(--espresso);color:#fff;display:flex;align-items:flex-end;z-index:1}
+.hero video{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,5,.55) 0,rgba(20,10,5,0) 22%,rgba(20,10,5,0) 52%,rgba(20,10,5,.82) 72%,rgba(20,10,5,.95) 100%)}
+.hero .bean-layer{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-txt{position:relative;z-index:3;padding-bottom:clamp(40px,6vh,64px);will-change:transform,opacity;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hero-txt .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(112,129,85,.9);padding:7px 16px;border-radius:99px;font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.hero-txt h1{font-size:clamp(1.6rem,3.6vw,2.9rem);margin:12px 0 8px;max-width:760px}
+.hero-txt h1 em{font-family:'Cormorant Garamond',serif;font-weight:600;color:#e9c9a8}
+.hero-txt p{max-width:560px;font-size:1rem;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:99px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;border:2px solid transparent;cursor:pointer;transition:.3s}
+.btn svg{width:22px;height:22px}
+.btn-wa{background:#25d366;color:#fff;box-shadow:0 12px 28px -10px #25d366}
+.btn-wa:hover{transform:translateY(-3px);background:#1ebe5a}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--coffee)}
+.btn-coffee{background:var(--coffee);color:#fff}
+.btn-coffee:hover{background:var(--coffee-d);transform:translateY(-3px)}
+.scroll-ind{position:absolute;right:4%;bottom:42px;z-index:3;writing-mode:vertical-rl;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;opacity:.8;display:flex;align-items:center;gap:12px}
+.scroll-ind::after{content:"";width:2px;height:60px;background:linear-gradient(#fff,transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--coffee);color:var(--cream);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);margin:-18px -20px 0;position:relative;z-index:4;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:mq 28s linear infinite;font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.15rem;white-space:nowrap}
+.marquee .track span::after{content:"✦";margin-left:44px;color:#b9c79a}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- generic ---------- */
+.sec{padding:clamp(80px,12vw,150px) 0}
+.eyebrow{display:inline-block;font-weight:800;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--olive-d);margin-bottom:10px}
+.eyebrow::before{content:"";display:inline-block;width:34px;height:3px;background:var(--olive);vertical-align:middle;margin-right:10px;border-radius:3px}
+.sec h2{font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:18px}
+.sec h2 em{font-family:'Cormorant Garamond',serif;color:var(--coffee);font-weight:600}
+.lead{font-size:1.12rem;color:var(--muted);max-width:640px}
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+.par{transform:translate3d(0,var(--py,0px),0) rotate(var(--rot,0deg));will-change:transform}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.about-visual{position:relative;aspect-ratio:1/1.05}
+.about-visual .blob{position:absolute;inset:6% 4%;background:linear-gradient(145deg,var(--olive),var(--olive-d));border-radius:46% 54% 42% 58%/52% 44% 56% 48%;box-shadow:var(--shadow)}
+.about-visual .p1{position:absolute;width:74%;left:-4%;top:0}
+.about-visual .p2{position:absolute;width:62%;right:-2%;bottom:-2%}
+.about-visual img{filter:drop-shadow(0 26px 24px rgba(30,12,4,.45))}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.flow .step{background:#fff;border-radius:20px;padding:20px 14px;text-align:center;box-shadow:var(--shadow);position:relative}
+.flow .step b{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;background:var(--coffee);color:#fff;font-family:'Fredoka';font-size:1.2rem}
+.flow .step:nth-child(2) b{background:var(--olive)}
+.flow .step span{font-weight:700;font-size:.95rem;line-height:1.3;display:block}
+.flow .step:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--coffee);z-index:2}
+.quote-box{margin-top:30px;border-left:5px solid var(--olive);padding:6px 0 6px 22px;font-size:1.7rem;color:var(--coffee)}
+
+/* parallax band */
+.band{height:clamp(380px,70vh,620px);overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;background:var(--espresso)}
+.band .bg{position:absolute;inset:-30% 0;background:radial-gradient(circle at 30% 30%,#8d4a2a,transparent 55%),radial-gradient(circle at 80% 70%,#708155,transparent 55%),linear-gradient(135deg,#3a2014,#1c110b);will-change:transform}
+.band .grain{position:absolute;inset:0;opacity:.18;background-image:radial-gradient(#fff 1px,transparent 1.2px);background-size:26px 26px}
+.band .txt{position:relative;z-index:2;max-width:820px;padding:0 24px}
+.band .txt p.serif{font-size:clamp(1.7rem,4.2vw,3.1rem);line-height:1.25}
+.band .txt small{display:block;margin-top:18px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#c6d4a8}
+.band .floatp{position:absolute;width:clamp(120px,18vw,240px);z-index:1;filter:drop-shadow(0 24px 24px rgba(0,0,0,.5))}
+.band .fp1{left:5%;top:14%}.band .fp2{right:5%;bottom:10%}
+
+/* meaning + why */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.card{background:#fff;border-radius:var(--r);padding:28px 22px;box-shadow:var(--shadow);transition:.35s;border-top:6px solid var(--coffee)}
+.card:nth-child(even){border-top-color:var(--olive)}
+.card:hover{transform:translateY(-8px) rotate(-.6deg)}
+.card .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--cream-2);margin-bottom:14px;color:var(--coffee)}
+.card:nth-child(even) .ic{background:var(--olive-l);color:var(--olive-d)}
+.card .ic svg{width:28px;height:28px}
+.card h4{font-size:1.2rem;margin-bottom:6px}
+.card p{font-size:.95rem;color:var(--muted)}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+
+.why{background:linear-gradient(160deg,var(--olive) 0,var(--olive-d) 100%);color:#fff;border-radius:40px;padding:clamp(36px,6vw,70px);margin-top:90px;position:relative;overflow:hidden}
+.why h3{font-size:clamp(1.7rem,3.6vw,2.6rem);margin-bottom:10px}
+.why>p{max-width:700px;opacity:.92}
+.why .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.why .trio div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:22px}
+.why .trio h5{font-family:'Fredoka';font-size:1.15rem;margin-bottom:6px;color:#f3e3c8}
+.why .trio p{font-size:.95rem;opacity:.95}
+
+/* ---------- produk ---------- */
+.produk{background:linear-gradient(180deg,transparent,rgba(239,228,208,.85) 18%,rgba(239,228,208,.85) 88%,transparent)}
+.prod-head{text-align:center;margin-bottom:56px}
+.prod-head .lead{margin-inline:auto}
+.promo{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:9px 18px;font-weight:800;font-size:.9rem;box-shadow:0 8px 20px -10px rgba(60,28,12,.4)}
+.chip svg{width:18px;height:18px;color:var(--olive-d)}
+.chip.hot{background:var(--coffee);color:#fff}.chip.hot svg{color:#fff}
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:34px}
+.pcard{background:#fff;border-radius:34px;overflow:hidden;box-shadow:var(--shadow);transition:.4s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-10px)}
+.pimg{position:relative;aspect-ratio:1/.82;display:grid;place-items:center;overflow:hidden;background:linear-gradient(150deg,var(--olive-l),#c5d0ae)}
+.pcard:nth-child(2) .pimg{background:linear-gradient(150deg,#f0d9c4,#d9ac88)}
+.pimg img{width:72%;transition:.6s;filter:drop-shadow(0 22px 20px rgba(40,18,8,.45))}
+.pcard:hover .pimg img{transform:scale(1.08) rotate(5deg)}
+.badge{position:absolute;top:18px;left:18px;background:var(--coffee);color:#fff;font-weight:800;font-size:.78rem;padding:6px 14px;border-radius:99px;letter-spacing:.05em;text-transform:uppercase}
+.pbody{padding:28px 30px 32px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pbody h3{font-size:1.7rem}
+.pbody p{color:var(--muted)}
+.price{font-family:'Fredoka';font-weight:700;font-size:2rem;color:var(--coffee)}
+.price small{font-size:.9rem;color:var(--muted);font-weight:500;margin-left:6px}
+.pbody .btn{margin-top:auto;justify-content:center}
+
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:56px 0}
+.feat div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:22px 12px;background:rgba(255,255,255,.7);border-radius:24px;font-weight:800;font-size:.95rem}
+.feat .ic{width:64px;height:64px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;box-shadow:0 10px 20px -8px var(--olive-d)}
+.feat .ic svg{width:30px;height:30px}
+
+.detail{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:34px;align-items:center;margin-top:26px}
+.poster-wrap{perspective:900px}
+.poster{border-radius:22px;box-shadow:0 30px 60px -20px rgba(40,18,8,.6);transition:transform .3s;transform-style:preserve-3d}
+.ukir{position:relative}
+.ukir img{border-radius:30px;box-shadow:var(--shadow);aspect-ratio:1/1;object-fit:cover;width:100%}
+.ukir span{position:absolute;left:14px;bottom:14px;background:rgba(36,22,16,.85);color:#fff;border-radius:99px;padding:7px 16px;font-size:.82rem;font-weight:700}
+.specs{background:#fff;border-radius:30px;padding:30px;box-shadow:var(--shadow)}
+.specs h4{font-size:1.4rem;margin-bottom:14px}
+.specs dl{display:grid;grid-template-columns:1fr auto;gap:0}
+.specs dt,.specs dd{padding:11px 0;border-bottom:1px dashed #d9c9b0}
+.specs dd{font-weight:800;color:var(--coffee);text-align:right}
+.specs dt:last-of-type,.specs dd:last-of-type{border-bottom:0}
+
+/* order form */
+.order{margin-top:80px;background:var(--espresso);color:#fff;border-radius:40px;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:50px;position:relative;overflow:hidden}
+.order::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(var(--coffee),transparent 70%);right:-120px;top:-140px;opacity:.7}
+.order>*{position:relative}
+.order h3{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:10px}
+.order .lead{color:#dccbb6}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.opt input{position:absolute;opacity:0}
+.opt label{display:block;background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:18px;padding:12px;text-align:center;cursor:pointer;transition:.25s;font-weight:800;font-size:.9rem}
+.opt label img{width:70px;margin:0 auto 6px}
+.opt input:checked+label{border-color:#b9c79a;background:rgba(112,129,85,.4)}
+.field{margin-bottom:16px}
+.field label.t{display:block;font-weight:800;font-size:.85rem;margin-bottom:6px;color:#e9d8c0}
+.field input[type=text],.field textarea{width:100%;padding:14px 18px;border-radius:16px;border:2px solid transparent;background:rgba(255,255,255,.1);color:#fff;font:inherit;outline:0;transition:.25s}
+.field input::placeholder,.field textarea::placeholder{color:#b9a58f}
+.field input:focus,.field textarea:focus{border-color:#b9c79a;background:rgba(255,255,255,.16)}
+.qty{display:inline-flex;align-items:center;background:rgba(255,255,255,.1);border-radius:99px;padding:4px}
+.qty button{width:42px;height:42px;border-radius:50%;border:0;background:var(--olive);color:#fff;font-size:1.4rem;cursor:pointer;font-family:'Fredoka'}
+.qty button:hover{background:#82965f}
+.qty output{min-width:56px;text-align:center;font-family:'Fredoka';font-size:1.2rem}
+.total{display:flex;justify-content:space-between;align-items:center;margin:22px 0 18px;padding:16px 22px;border-radius:20px;background:rgba(255,255,255,.1)}
+.total b{font-family:'Fredoka';font-size:1.8rem;color:#f3d9b4}
+.order .btn-wa{width:100%;justify-content:center}
+.note{font-size:.82rem;color:#bfae9a;margin-top:12px;text-align:center;padding-right:0}
+.order{padding-bottom:clamp(80px,9vw,90px)}
+
+/* ---------- kontak ---------- */
+.kontak-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.contact-list{display:grid;gap:16px;margin-top:30px}
+.ci{display:flex;gap:16px;align-items:center;background:#fff;padding:18px 22px;border-radius:22px;box-shadow:var(--shadow);transition:.3s}
+.ci:hover{transform:translateX(8px)}
+.ci .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff}
+.ci:nth-child(2) .ic{background:var(--coffee)}.ci:nth-child(3) .ic{background:var(--olive)}
+.ci .ic svg{width:26px;height:26px}
+.ci small{display:block;color:var(--muted);font-weight:700;font-size:.8rem}
+.ci strong{font-family:'Fredoka';font-size:1.15rem}
+.cform{background:#fff;border-radius:34px;padding:clamp(26px,4vw,44px);box-shadow:var(--shadow);border-top:8px solid var(--olive)}
+.cform h3{font-size:1.7rem;margin-bottom:6px}
+.cform .field label.t{color:var(--ink)}
+.cform .field input[type=text],.cform .field textarea{background:var(--cream);color:var(--ink);border-color:#e6d8c1}
+.cform .field input::placeholder,.cform .field textarea::placeholder{color:#a8937d}
+.cform .field input:focus,.cform .field textarea:focus{border-color:var(--olive);background:#fff}
+.cform .btn{width:100%;justify-content:center}
+
+/* ---------- footer ---------- */
+footer{background:var(--espresso);color:#d9c8b3;padding:70px 0 30px;margin-top:100px;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:60px;background:var(--cream);clip-path:ellipse(60% 100% at 50% 0)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-top:30px}
+footer img{height:46px;margin-bottom:14px}
+footer h5{color:#fff;font-family:'Fredoka';font-size:1.1rem;margin-bottom:12px}
+footer a{display:block;padding:3px 0;transition:.2s}
+footer a:hover{color:#fff;padding-left:6px}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding:22px 90px 14px 0;font-size:.88rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* floating wa */
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.8);transition:.3s}
+.fab:hover{transform:scale(1.1)}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #25d366;animation:ping 2s infinite}
+@keyframes ping{to{transform:scale(1.7);opacity:0}}
+.fab svg{width:32px;height:32px}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .about-grid,.kontak-grid,.order,.prod-grid{grid-template-columns:1fr}
+  .cards,.feat{grid-template-columns:repeat(2,1fr)}
+  .cards.three,.why .trio{grid-template-columns:1fr}
+  .detail{grid-template-columns:1fr}
+  .poster-wrap{max-width:360px;margin-inline:auto}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .about-visual{max-width:520px;margin-inline:auto;width:100%}
+}
+@media(max-width:760px){
+  .fab{width:54px;height:54px;right:14px;bottom:14px}.copy{padding-right:70px}
+  .hero-txt p{display:none}.hero-txt .tag{font-size:.7rem}
+  .burger{display:block}
+  .menu{position:fixed;inset:74px 0 auto 0;background:var(--cream);flex-direction:column;padding:18px 24px 28px;gap:4px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4);transform:translateY(-130%);transition:.4s;align-items:stretch;text-align:center;z-index:-1}
+  .menu.open{transform:none}
+  .menu a,.nav.solid .menu a{color:var(--ink)}
+  .menu .cta{margin:8px 0 0;color:#fff}
+  .nav.open-m{background:var(--cream)}
+  .nav.open-m .burger span{background:var(--ink)}
+  .nav.open-m .brand img{filter:none}
+  .scroll-ind{display:none}
+  .flow{grid-template-columns:1fr}
+  .flow .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%)}
+  .cards,.feat,.fgrid{grid-template-columns:1fr}
+  .band .floatp{opacity:.35}
+  .marquee{margin:-10px -20px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="beans" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#beranda" class="brand" aria-label="KOMA"><img src="gambar/logo_transparan.png" alt="KOMA"></a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#beranda" class="active">Beranda</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#produk">Produk</a></li>
+      <li><a href="#kontak">Contact</a></li>
+      <li><a href="#pesan" class="cta">Beli Sekarang</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="beranda">
+  <video id="heroVid" autoplay muted loop playsinline preload="auto"></video>
+  <div class="bean-layer" id="heroBeans"></div>
+  <div class="wrap hero-txt" id="heroTxt">
+    <span class="tag">♻ Upcycled Coffee Grounds</span>
+    <h1>Tatakan gelas dari ampas kopi, <em>dirangkai kembali.</em></h1>
+    <p>Empat keping modular, bongkar-pasang, tahan air, dan ramah lingkungan. Teman ngopi yang punya cerita.</p>
+    <div class="btns">
+      <a class="btn btn-wa" data-wa="Halo KOMA, saya mau beli tatakan gelas KOMA. Boleh info lebih lanjut?" href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg> Beli via WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="#produk">Lihat Produk</a>
+    </div>
+  </div>
+  <div class="scroll-ind">Scroll</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Ramah Lingkungan</span><span>Tahan Air</span><span>Desain Ergonomis</span><span>Ringan &amp; Praktis</span><span>Free Ukir Nama + Stiker</span><span>Rp 15.000</span>
+  <span>Ramah Lingkungan</span><span>Tahan Air</span><span>Desain Ergonomis</span><span>Ringan &amp; Praktis</span><span>Free Ukir Nama + Stiker</span><span>Rp 15.000</span>
+</div></div>
+
+<!-- ================= TENTANG ================= -->
+<section class="sec" id="tentang">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="eyebrow">Tentang KOMA</span>
+        <h2>Dari secangkir kopi, lahir <em>peluang baru.</em></h2>
+        <p class="lead">KOMA adalah brand yang mengembangkan tatakan gelas fungsional dan berkelanjutan dengan memanfaatkan limbah ampas kopi. Berlandaskan konsep <b>Green Economy</b>, ampas kopi diolah lewat proses <i>upcycling</i> menjadi material alternatif yang estetik dan bernilai guna.</p>
+        <div class="flow">
+          <div class="step"><b>1</b><span>Dari Secangkir Kopi</span></div>
+          <div class="step"><b>2</b><span>Menghasilkan Ampas Kopi</span></div>
+          <div class="step"><b>3</b><span>Menjadi Tatakan Gelas</span></div>
+        </div>
+        <p class="serif quote-box">“KOMA: Jeda yang dirangkai kembali.”</p>
+        <p class="lead" style="margin-top:14px">Kopi identik dengan jeda — momen berhenti sebentar, ngopi, ngobrol, dan menikmati waktu.</p>
+      </div>
+      <div class="about-visual reveal d2">
+        <div class="blob par" data-speed="-.05"></div>
+        <img class="p1 par" data-speed=".08" src="gambar/model_puzzle.webp" alt="KOMA model puzzle" loading="lazy">
+        <img class="p2 par" data-speed="-.1" src="gambar/model_biasa.webp" alt="KOMA model biasa" loading="lazy">
+      </div>
+    </div>
+
+    <div class="cards three" style="margin-top:90px">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-3 7-6 7-11a7 7 0 0 0-14 0c0 5 3 8 7 11z"/><path d="M12 6c-2 2-2 8 0 12"/></svg></div><h4>Masalah</h4><p>Ampas kopi banyak dihasilkan dari coffee shop dan rumah, namun belum dimanfaatkan optimal. Tatakan di pasaran pun cenderung berdesain umum.</p></div>
+      <div class="card reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>Peluang</h4><p>Konsumen mulai tertarik pada produk berkelanjutan, dan ampas kopi berpeluang diolah menjadi produk fungsional.</p></div>
+      <div class="card reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></div><h4>Solusi</h4><p>Ampas kopi diolah kembali menjadi KOMA — tatakan gelas unik, empat keping bongkar-pasang, bernilai guna.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- parallax band -->
+<section class="band" id="band">
+  <div class="bg par" data-speed=".25"></div>
+  <div class="grain"></div>
+  <img class="floatp fp1 par" data-speed=".18" data-rot=".04" src="gambar/model_puzzle.webp" alt="" loading="lazy">
+  <img class="floatp fp2 par" data-speed="-.14" data-rot="-.05" src="gambar/model_biasa.webp" alt="" loading="lazy">
+  <div class="txt reveal">
+    <p class="serif">“Dari ampas kopi, untuk jeda yang lebih bermakna.”</p>
+    <small>PT. Lentera Karya Sejahtera</small>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:clamp(60px,8vw,110px)">
+  <div class="wrap">
+    <div style="text-align:center">
+      <span class="eyebrow reveal">Filosofi Logo</span>
+      <h2 class="reveal">Setiap bentuk punya <em>makna.</em></h2>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(35 12 12)"/><path d="M8 7c4 2 4 8 8 10" transform="rotate(0 12 12)"/></svg></div><h4>Biji Kopi</h4><p>Melambangkan sumber material utama KOMA, yaitu ampas kopi.</p></div>
+      <div class="card reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 3a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4H4a2 2 0 1 1 0-4h2V5h4z" transform="translate(0 2)"/></svg></div><h4>Puzzle pada “O”</h4><p>Melambangkan tatakan KOMA yang bisa dibongkar dan dipasang kembali (modular).</p></div>
+      <div class="card reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4v16M18 4l-8 8 8 8"/></svg></div><h4>Huruf K &amp; M</h4><p>K: awal identitas KOMA, tegas dan sederhana. M: melambangkan manfaat dan modular.</p></div>
+      <div class="card reveal d3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 12 4l8 16"/></svg></div><h4>Huruf A &amp; Warna</h4><p>A: alami dan aman. Cokelat Kopi <b>#803C20</b> = kehangatan alami; Hijau Zaitun <b>#708155</b> = keberlanjutan.</p></div>
+    </div>
+
+    <div class="why reveal">
+      <h3>Why KOMA?</h3>
+      <p>Karena kami percaya, dari hal kecil seperti ampas kopi, bisa lahir perubahan besar untuk masa depan yang lebih berkelanjutan.</p>
+      <div class="trio">
+        <div><h5>Empat Keping Modular</h5><p>Dapat dirangkai ulang sesuai selera — satu produk, banyak gaya.</p></div>
+        <div><h5>Material Upcycling</h5><p>Ampas kopi yang terbuang diberi kehidupan kedua sebagai tatakan.</p></div>
+        <div><h5>Identitas Khas</h5><p>Desain unik untuk mahasiswa, anak muda, dan pecinta kopi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUK ================= -->
+<section class="sec produk" id="produk">
+  <div class="wrap">
+    <div class="prod-head">
+      <span class="eyebrow reveal">Produk Kami</span>
+      <h2 class="reveal">KOMA <em>Coaster</em></h2>
+      <p class="lead reveal">Estetik · Fungsional · Ramah Lingkungan. Pilih model favoritmu — harga sama!</p>
+      <div class="promo reveal">
+        <span class="chip hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg> FREE Ukir Nama + Stiker</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Harga Spesial Rp 15.000</span>
+      </div>
+    </div>
+
+    <div class="prod-grid">
+      <article class="pcard reveal">
+        <div class="pimg"><span class="badge">Best Seller</span><img class="par" data-speed=".04" src="gambar/model_puzzle.webp" alt="KOMA Model Puzzle" loading="lazy"></div>
+        <div class="pbody">
+          <h3>Model Puzzle <span style="font-weight:500;color:var(--muted);font-size:1.1rem">(4 keping)</span></h3>
+          <p>Tatakan terdiri dari 4 keping bongkar-pasang. Satukan jadi bulatan utuh atau pisahkan sebagai 4 alas mini — sesuai suasana ngopimu.</p>
+          <div class="price">Rp 15.000 <small>/ pcs</small></div>
+          <a class="btn btn-wa" data-wa="Halo KOMA, saya mau pesan KOMA Coaster *Model Puzzle (4 keping)* — Rp15.000." href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg> Beli Model Puzzle</a>
+        </div>
+      </article>
+      <article class="pcard reveal d2">
+        <div class="pimg"><img class="par" data-speed="-.04" src="gambar/model_biasa.webp" alt="KOMA Model Biasa" loading="lazy"></div>
+        <div class="pbody">
+          <h3>Model Biasa <span style="font-weight:500;color:var(--muted);font-size:1.1rem">(tanpa puzzle)</span></h3>
+          <p>Satu keping utuh dengan permukaan cekung rapi yang menahan tetesan. Sederhana, kokoh, dan siap menemani cangkirmu.</p>
+          <div class="price">Rp 15.000 <small>/ pcs</small></div>
+          <a class="btn btn-wa" data-wa="Halo KOMA, saya mau pesan KOMA Coaster *Model Biasa (tanpa puzzle)* — Rp15.000." href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg> Beli Model Biasa</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="feat">
+      <div class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.5 6-7"/></svg></span>Ramah Lingkungan</div>
+      <div class="reveal d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s7 7.5 7 13a7 7 0 0 1-14 0c0-5.5 7-13 7-13z"/></svg></span>Tahan Air</div>
+      <div class="reveal d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>Desain Ergonomis</div>
+      <div class="reveal d3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="m6.2 5.3 3.1 3.9M12.4 3.4l3.1 4M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Ringan &amp; Praktis</div>
+    </div>
+
+    <div class="detail">
+      <div class="poster-wrap reveal"><img class="poster" id="poster" src="gambar/poster.webp" alt="Poster KOMA Coaster — Rp15.000, Free ukir nama + stiker" loading="lazy"></div>
+      <div class="specs reveal d1">
+        <h4>Ukuran Produk</h4>
+        <dl>
+          <dt>Diameter</dt><dd>10 cm</dd>
+          <dt>Tinggi total</dt><dd>1 cm</dd>
+          <dt>Tinggi pinggiran</dt><dd>0,4 cm</dd>
+          <dt>Kedalaman cekungan</dt><dd>0,8 cm</dd>
+          <dt>Bahan</dt><dd>Ampas kopi (upcycling)</dd>
+        </dl>
+      </div>
+      <div class="ukir reveal d2">
+        <img src="gambar/ukir_nama.webp" alt="Contoh ukir nama pada tatakan KOMA" loading="lazy">
+        <span>✍ Contoh hasil ukir nama — GRATIS!</span>
+      </div>
+    </div>
+
+    <!-- ORDER -->
+    <div class="order reveal" id="pesan">
+      <div>
+        <h3>Pesan Sekarang,<br>langsung ke WhatsApp</h3>
+        <p class="lead">Pilih model, jumlah, dan nama yang mau diukir. Pesananmu otomatis tersusun rapi dan terkirim ke WhatsApp Ibra.</p>
+        <p class="serif" style="font-size:1.6rem;color:#e9c9a8;margin-top:26px">Free ukir nama + stiker 🎁</p>
+      </div>
+      <form id="orderForm" autocomplete="off">
+        <div class="opts">
+          <div class="opt"><input type="radio" name="model" id="m1" value="Model Puzzle (4 keping)" checked><label for="m1"><img src="gambar/model_puzzle.webp" alt="">Model Puzzle</label></div>
+          <div class="opt"><input type="radio" name="model" id="m2" value="Model Biasa (tanpa puzzle)"><label for="m2"><img src="gambar/model_biasa.webp" alt="">Model Biasa</label></div>
+        </div>
+        <div class="field"><label class="t">Jumlah</label>
+          <div class="qty"><button type="button" id="minus">−</button><output id="qty">1</output><button type="button" id="plus">+</button></div></div>
+        <div class="field"><label class="t" for="nm">Nama pemesan</label><input type="text" id="nm" placeholder="Nama kamu"></div>
+        <div class="field"><label class="t" for="ukir">Nama yang mau diukir (gratis)</label><input type="text" id="ukir" placeholder="Contoh: Dinda"></div>
+        <div class="field"><label class="t" for="ct">Catatan (opsional)</label><textarea id="ct" rows="2" placeholder="Alamat / catatan lain"></textarea></div>
+        <div class="total"><span>Total</span><b id="total">Rp 15.000</b></div>
+        <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg> Pesan via WhatsApp</button>
+        <p class="note">Kamu akan diarahkan ke WhatsApp dengan pesan yang sudah terisi otomatis.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KONTAK ================= -->
+<section class="sec" id="kontak">
+  <div class="wrap kontak-grid">
+    <div class="reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Ngobrol yuk, <em>sambil ngopi.</em></h2>
+      <p class="lead">Mau pesan, tanya-tanya, atau ajak kolaborasi (coffee shop, komunitas, bazar)? Hubungi Ibra — respons paling cepat lewat WhatsApp.</p>
+      <div class="contact-list">
+        <a class="ci" data-wa="Halo KOMA, saya ingin bertanya." href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></span><div><small>WhatsApp · Hubungi Ibra</small><strong>0822 2938 9694</strong></div></a>
+        <a class="ci" href="#produk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><div><small>Pemesanan</small><strong>Rp 15.000 · Free Ukir Nama + Stiker</strong></div></a>
+        <a class="ci" href="#tentang"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><div><small>Dikelola oleh</small><strong>PT. Lentera Karya Sejahtera</strong></div></a>
+      </div>
+    </div>
+    <form class="cform reveal d2" id="contactForm" autocomplete="off">
+      <h3>Kirim pesan</h3>
+      <p style="color:var(--muted);margin-bottom:22px">Isi singkat di bawah, lalu pesanmu langsung terbuka di WhatsApp.</p>
+      <div class="field"><label class="t" for="cn">Nama</label><input type="text" id="cn" placeholder="Nama kamu"></div>
+      <div class="field"><label class="t" for="cm">Pesan</label><textarea id="cm" rows="4" placeholder="Tulis pertanyaan atau kebutuhanmu..."></textarea></div>
+      <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg> Kirim ke WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img src="gambar/logo_transparan.png" alt="KOMA"><p>Tatakan gelas modular dari ampas kopi. <i>Jeda yang dirangkai kembali.</i></p></div>
+      <div><h5>Menu</h5><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#produk">Produk</a><a href="#kontak">Contact</a></div>
+      <div><h5>Hubungi</h5><a data-wa="Halo KOMA!" href="#">WhatsApp 0822 2938 9694</a><a href="#pesan">Pesan sekarang</a></div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> KOMA — PT. Lentera Karya Sejahtera.</span><span>“Dari Ampas Kopi, Untuk Jeda yang Lebih Bermakna.”</span></div>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Halo KOMA, saya tertarik dengan tatakan gelas KOMA." href="#" aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1a7.8 7.8 0 0 1-3.9-3.4c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200z"/></symbol>
+</defs></svg>
+
+<script>
+const WA='6282229389694';
+const waURL=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waURL(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---- hero video (landscape / portrait) ---- */
+const hv=document.getElementById('heroVid');
+const portrait=innerHeight>innerWidth;
+hv.src=portrait?'video/koma_opening_portrait.mp4':'video/koma_opening.mp4';
+hv.play().catch(()=>{});
+
+/* ---- coffee beans ---- */
+const NS='http://www.w3.org/2000/svg';
+const cols=[['#5a2e17','#7b3f21'],['#3d1f10','#5e3019'],['#6b3a1e','#8d4d2a'],['#708155','#8aa06a']];
+function beanSVG(w,c){
+  const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox','0 0 40 60');s.setAttribute('width',w);s.setAttribute('height',w*1.5);
+  s.innerHTML=`<defs><linearGradient id="g${Math.random().toString(36).slice(2,7)}"/></defs>
+  <ellipse cx="20" cy="30" rx="16" ry="26" fill="${c[0]}"/>
+  <ellipse cx="17" cy="26" rx="9" ry="18" fill="${c[1]}" opacity=".55"/>
+  <path d="M20 6c-7 12 7 18 0 30s-4 14 0 18" fill="none" stroke="#1d0e07" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>`;
+  return s;
+}
+function makeBeans(host,n,fixed){
+  const list=[];
+  for(let i=0;i<n;i++){
+    const depth=.25+Math.random()*.95;               // 0.25 far … 1.2 near
+    const size=14+depth*34;
+    const el=document.createElement('div');el.className='bean';
+    const svg=beanSVG(size,cols[Math.random()<.18?3:Math.floor(Math.random()*3)]);
+    svg.style.setProperty('--d',(5+Math.random()*6)+'s');svg.style.setProperty('--dl',(-Math.random()*8)+'s');
+    el.style.opacity=(.14+depth*.26).toFixed(2);
+    if(depth<.5)el.style.filter=`blur(${(.5-depth)*5}px)`;
+    el.appendChild(svg);host.appendChild(el);
+    list.push({el,x:Math.random()*100,y:Math.random(),depth,rot:Math.random()*360,rs:(Math.random()-.5)*.25,size});
+  }
+  return list;
+}
+const fixedBeans=makeBeans(document.getElementById('beans'),innerWidth<700?16:30);
+const heroBeans=makeBeans(document.getElementById('heroBeans'),innerWidth<700?7:12);
+const heroEl=document.getElementById('beranda');
+function placeBeans(list,host,sy,t){
+  const W=host.clientWidth,H=host.clientHeight+160;
+  list.forEach(b=>{
+    const drift=sy*b.depth*.35+t*b.depth*9;
+    const y=(((b.y*H-drift)%H)+H)%H-80;
+    const x=b.x/100*W+Math.sin(t*.0006*b.depth+b.rot)*16;
+    b.el.style.transform=`translate3d(${x}px,${y}px,0) rotate(${b.rot+sy*b.rs}deg)`;
+  });
+}
+
+/* ---- parallax + scroll effects ---- */
+const nav=document.getElementById('nav');
+const pars=[...document.querySelectorAll('.par[data-speed]')];
+const heroTxt=document.getElementById('heroTxt');
+const poster=document.getElementById('poster');
+let t0=performance.now(),ticking=false;
+function frame(now){
+  const sy=scrollY,vh=innerHeight,t=(now-t0)/1000;
+  placeBeans(fixedBeans,document.getElementById('beans'),sy,t);
+  if(sy<vh*1.2){
+    placeBeans(heroBeans,document.getElementById('heroBeans'),sy*2.2,t);
+    hv.style.transform=`translate3d(0,${sy*.28}px,0) scale(${1+sy/vh*.08})`;
+    heroTxt.style.transform=`translate3d(0,${-sy*.18}px,0)`;
+    heroTxt.style.opacity=Math.max(0,1-sy/(vh*.75));
+  }
+  pars.forEach(el=>{
+    const host=el.parentElement,r=host.getBoundingClientRect();
+    if(r.bottom<-300||r.top>vh+300)return;
+    const off=(r.top+r.height/2-vh/2);
+    el.style.setProperty('--py',(off*parseFloat(el.dataset.speed)).toFixed(1)+'px');
+    if(el.dataset.rot)el.style.setProperty('--rot',(off*parseFloat(el.dataset.rot)).toFixed(1)+'deg');
+  });
+  nav.classList.toggle('solid',sy>60);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* scrollspy */
+const links=[...document.querySelectorAll('.menu a:not(.cta)')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{
+  const y=scrollY+innerHeight*.35;let cur=0;
+  secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+},{passive:true});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* mobile menu */
+const menu=document.getElementById('menu');
+document.getElementById('burger').onclick=()=>{menu.classList.toggle('open');nav.classList.toggle('open-m',menu.classList.contains('open'))};
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');nav.classList.remove('open-m')}));
+
+/* poster tilt */
+if(poster&&matchMedia('(hover:hover)').matches){
+  poster.parentElement.addEventListener('mousemove',e=>{const r=poster.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    poster.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
+  poster.parentElement.addEventListener('mouseleave',()=>poster.style.transform='');
+}
+
+/* order form → WhatsApp */
+let q=1;const PRICE=15000,rp=n=>'Rp '+n.toLocaleString('id-ID');
+const qEl=document.getElementById('qty'),tEl=document.getElementById('total');
+const upd=()=>{qEl.textContent=q;tEl.textContent=rp(q*PRICE)};
+document.getElementById('plus').onclick=()=>{q=Math.min(99,q+1);upd()};
+document.getElementById('minus').onclick=()=>{q=Math.max(1,q-1);upd()};
+document.getElementById('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const m=document.querySelector('input[name=model]:checked').value;
+  const nm=document.getElementById('nm').value.trim(),uk=document.getElementById('ukir').value.trim(),ct=document.getElementById('ct').value.trim();
+  const msg=`Halo KOMA, saya mau pesan:\n\n• Produk: KOMA Coaster — ${m}\n• Jumlah: ${q} pcs\n• Harga: Rp15.000 / pcs\n• Total: ${rp(q*PRICE)}\n• Nama pemesan: ${nm||'-'}\n• Nama untuk diukir (gratis): ${uk||'-'}\n• Catatan: ${ct||'-'}\n\nMohon info ketersediaan & cara pembayarannya. Terima kasih!`;
+  window.open(waURL(msg),'_blank','noopener');
+});
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('cn').value.trim(),m=document.getElementById('cm').value.trim();
+  window.open(waURL(`Halo KOMA, saya ${n||'calon pelanggan'}.\n\n${m||'Saya ingin bertanya tentang KOMA Coaster.'}`),'_blank','noopener');
+});
+</script>
+</body>
+</html>
+
